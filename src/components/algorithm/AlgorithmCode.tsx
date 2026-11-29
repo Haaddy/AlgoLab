@@ -5,12 +5,20 @@ hljs.registerLanguage('javascript', javascript)
 
 interface AlgorithmCodeProps {
   code: string
+  activeLine?: number
 }
 
-export default function AlgorithmCode({ code }: AlgorithmCodeProps) {
+export default function AlgorithmCode({ code, activeLine }: AlgorithmCodeProps) {
   const highlighted = code
-    ? hljs.highlight(code, { language: 'javascript' }).value
-    : 'Код появится позже'
+    ? code
+        .split('\n')
+        .map((line, index) => {
+          const highlightedLine = hljs.highlight(line, { language: 'javascript' }).value
+          const active = index + 1 === activeLine ? ' algorithm-code__line--active' : ''
+          return `<span class="algorithm-code__line${active}">${highlightedLine}</span>`
+        })
+        .join('')
+    : '<span class="algorithm-code__line">Код появится позже</span>'
 
   return (
     <div className="algorithm-code">

@@ -4,4 +4,5 @@ export interface SortStep {
   swapped: [number, number] | null
   sorted: number[]
   active?: number | null
+  line?: number
 }

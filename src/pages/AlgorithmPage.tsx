@@ -63,7 +63,10 @@ export default function AlgorithmPage() {
             <SortingVisualizer step={playback.currentStep} />
           </section>
           <section className="algorithm-workspace__code" aria-label="Код алгоритма">
-            <AlgorithmCode code={algorithm.code} />
+            <AlgorithmCode
+              code={algorithm.code}
+              activeLine={playback.currentStep?.line}
+            />
           </section>
         </div>
 
