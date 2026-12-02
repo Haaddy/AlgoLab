@@ -1,9 +1,9 @@
-import type { SortStep } from './types'
+import type { ArrayStep } from './types'
 
-export function bubbleSort(input: number[]): SortStep[] {
+export function bubbleSort(input: number[]): ArrayStep[] {
   const work = [...input] // array copy
   const sorted: number[] = [] // sorted elements index
-  const steps: SortStep[] = [] // step list
+  const steps: ArrayStep[] = [] // step list
 
   const record = (
     comparing: number[] = [],
@@ -12,6 +12,7 @@ export function bubbleSort(input: number[]): SortStep[] {
     line = 2,
   ) => {
     steps.push({
+      kind:'array',
       array: [...work],
       comparing: [...comparing],
       swapped,

@@ -1,13 +1,13 @@
-import type { SortStep } from "./types";
+import type {  ArrayStep } from "./types";
 
 
 
 
 
-export function selectionSort(arr: number[]): SortStep[] {
+export function selectionSort(arr: number[]): ArrayStep[] {
   const result = [...arr]; // 2
   const sorted: number[] = [];
-  const steps: SortStep[] = []; 
+  const steps: ArrayStep[] = []; 
 
   const record = (
     comparing: number[] = [],
@@ -16,6 +16,7 @@ export function selectionSort(arr: number[]): SortStep[] {
     line = 2,
   ) => {
     steps.push({
+      kind:'array',
       array: [...result],
       comparing: [...comparing],
       swapped,

@@ -1,9 +1,9 @@
-import type { SortStep } from './types'
+import type {  ArrayStep } from './types'
 
-export function gnomeSort(input: number[]): SortStep[] {
+export function gnomeSort(input: number[]): ArrayStep[] {
   const result = [...input]
   const sorted: number[] = []
-  const steps: SortStep[] = []
+  const steps: ArrayStep[] = []
 
   const record = (
     comparing: number[] = [],
@@ -12,6 +12,7 @@ export function gnomeSort(input: number[]): SortStep[] {
     line = 2,
   ) => {
     steps.push({
+      kind: 'array',
       array: [...result],
       comparing: [...comparing],
       swapped,

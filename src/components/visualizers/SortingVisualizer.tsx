@@ -1,11 +1,11 @@
-import type { SortStep } from '../../algorithms/sorting/types'
+import type { Step } from '../../algorithms/types'
 
 interface SortingVisualizerProps {
-  step: SortStep | undefined
+  step: Step | undefined
 }
 
 export default function SortingVisualizer({ step }: SortingVisualizerProps) {
-  if (!step) {
+  if (step?.kind !== 'array') {
     return null
   }
 

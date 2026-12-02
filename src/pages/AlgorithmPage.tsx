@@ -10,7 +10,6 @@ import '../styles/components/sorting-visualizer.css'
 import '../styles/AlgorithmPage.css'
 import { getAlgorithm } from '../algorithms/registry'
 import { AlgorithmCode, AlgorithmControls, AlgorithmInfo } from '../components/algorithm'
-import SortingVisualizer from '../components/visualizers/SortingVisualizer'
 import { useAlgorithmPlayback } from '../hooks/useAlgorithmPlayback'
 
 const initialArray = [42, 17, 8, 63, 25, 9, 51, 33]
@@ -20,7 +19,7 @@ export default function AlgorithmPage() {
   const algorithm = getAlgorithm(algorithmId)
 
   const steps = useMemo(
-    () => algorithm?.generateSteps?.(initialArray) ?? [],
+    () => algorithm?.generateSteps(initialArray) ?? [],
     [algorithm],
   )
   const playback = useAlgorithmPlayback(steps)
@@ -60,7 +59,7 @@ export default function AlgorithmPage() {
               <h2 className="algorithm-workspace__heading">Визуализация</h2>
               <span className="algorithm-workspace__complexity">{algorithm.complexity}</span>
             </div>
-            <SortingVisualizer step={playback.currentStep} />
+            <algorithm.Visualizer step={playback.currentStep} />
           </section>
           <section className="algorithm-workspace__code" aria-label="Код алгоритма">
             <AlgorithmCode

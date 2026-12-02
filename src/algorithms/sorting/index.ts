@@ -1,4 +1,5 @@
 export { bubbleSort } from './bubbleSort'
 export { gnomeSort } from './gnomeSort'
 export {selectionSort} from './selectionSort'
-export type { SortStep } from './types'
+export type { ArrayStep } from './types'
+export type { BaseStep, Step } from '../types'

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { SortStep } from '../algorithms/sorting/types'
+import type { BaseStep } from '../algorithms/types'
 
-export interface Playback {
+export interface Playback<T extends BaseStep> {
   currentStepIndex: number
-  currentStep: SortStep | undefined
+  currentStep: T | undefined
   isPlaying: boolean
   speed: number
   next: () => void
@@ -14,7 +14,7 @@ export interface Playback {
   setSpeed: (speed: number) => void
 }
 
-export function useAlgorithmPlayback(steps: SortStep[], initialSpeed = 500): Playback {
+export function useAlgorithmPlayback<T extends BaseStep>(steps: T[], initialSpeed = 500): Playback<T> {
   const [activeSteps, setActiveSteps] = useState(steps)
   const [state, setState] = useState({ index: 0, playing: false })
   const [speed, setSpeed] = useState(initialSpeed)
