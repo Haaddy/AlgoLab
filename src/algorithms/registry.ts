@@ -1,4 +1,5 @@
 import { bubbleSort } from './sorting/bubbleSort'
+import { gnomeSort } from './sorting/gnomeSort'
 import { selectionSort } from './sorting/selectionSort'
 import type { SortStep } from './sorting/types'
 
@@ -68,6 +69,22 @@ const selectionSortCode = `function selectionSort(arr) {
   return result;
 }`
 
+const gnomeSortCode = `function gnomeSort(arr) {
+  const result = [...arr];
+  let index = 1;
+
+  while (index < result.length) {
+    if (index === 0 || result[index] >= result[index - 1]) {
+      index++;
+    } else {
+      [result[index], result[index - 1]] = [result[index - 1], result[index]];
+      index--;
+    }
+  }
+
+  return result;
+}`
+
 export const algorithms: Algorithm[] = [
   {
     id: 'bubble-sort',
@@ -125,6 +142,18 @@ export const algorithms: Algorithm[] = [
     visualizer: 'sorting',
     code: selectionSortCode,
     generateSteps: selectionSort,
+  },
+  {
+    id: 'gnome-sort',
+    category: 'sort',
+    tag: 'Сортировки',
+    title: 'Гномья сортировка',
+    description: 'Сравнивает соседние элементы и отступает назад после каждого обмена.',
+    complexity: 'O(n²)',
+    glyph: '↕',
+    visualizer: 'sorting',
+    code: gnomeSortCode,
+    generateSteps: gnomeSort,
   },
   {
     id: 'heap-sort',
