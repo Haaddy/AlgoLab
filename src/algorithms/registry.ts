@@ -1,4 +1,5 @@
 import { bubbleSort } from './sorting/bubbleSort'
+import { selectionSort } from './sorting/selectionSort'
 import type { SortStep } from './sorting/types'
 
 export interface AlgorithmCategory {
@@ -40,6 +41,28 @@ const bubbleSortCode = `function bubbleSort(arr) {
         [result[j], result[j + 1]] = [result[j + 1], result[j]];
       }
     }
+  }
+
+  return result;
+}`
+
+const selectionSortCode = `function selectionSort(arr) {
+  const result = [...arr];
+  
+  for (let i = 0; i < result.length - 1; i++) {
+
+    let minIndex = i;
+ 
+    for (let j = i + 1; j < result.length; j++) {
+      if (result[j] < result[minIndex]) {
+        minIndex = j; // Запоминаем индекс нового минимума
+      }
+    }
+
+    if (minIndex !== i) {
+      [result[i], result[minIndex]] = [result[minIndex], result[i]];
+    }
+
   }
 
   return result;
@@ -100,7 +123,8 @@ export const algorithms: Algorithm[] = [
     complexity: 'O(n²)',
     glyph: '↕',
     visualizer: 'sorting',
-    code: '',
+    code: selectionSortCode,
+    generateSteps: selectionSort,
   },
   {
     id: 'heap-sort',

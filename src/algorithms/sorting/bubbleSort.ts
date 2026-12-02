@@ -1,9 +1,9 @@
 import type { SortStep } from './types'
 
 export function bubbleSort(input: number[]): SortStep[] {
-  const work = [...input]
-  const sorted: number[] = []
-  const steps: SortStep[] = []
+  const work = [...input] // array copy
+  const sorted: number[] = [] // sorted elements index
+  const steps: SortStep[] = [] // step list
 
   const record = (
     comparing: number[] = [],
